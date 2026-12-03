@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社員のためのマネー個別相談会（無料） | 企業向け福利厚生支援</title>
+  <style>
+    :root {
+      --primary-color: #0b3b60;
+      --primary-light: #1d5582;
+      --accent-color: #e07a10;
+      --accent-hover: #c96805;
+      --bg-light: #f7f9fa;
+      --text-main: #333333;
+      --text-muted: #666666;
+      --border-color: #e2e8f0;
+      --white: #ffffff;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: var(--text-main);
+      background-color: var(--white);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo {
+      font-weight: bold;
+      color: var(--primary-color);
+      font-size: 1.1rem;
+    }
+
+    /* 1. ファーストビュー */
+    .hero {
+      background: linear-gradient(135deg, #0b3b60 0%, #174871 100%);
+      color: var(--white);
+      padding: 80px 0 70px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #e2ecf5;
+      max-width: 760px;
+      margin: 0 auto 36px;
+    }
+
+    /* 共通ボタン */
+    .btn-cta {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: bold;
+      padding: 18px 48px;
+      border-radius: 40px;
+      box-shadow: 0 4px 12px rgba(224, 122, 16, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(224, 122, 16, 0.5);
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+    }
+
+    /* 2. 課題・お悩み */
+    .challenges {
+      background-color: var(--bg-light);
+    }
+
+    .challenge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 740px;
+      margin: 0 auto 32px;
+    }
+
+    .challenge-item {
+      background: var(--white);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border-left: 5px solid var(--accent-color);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .challenge-icon {
+      color: var(--accent-color);
+      font-size: 1.25rem;
+      margin-right: 14px;
+    }
+
+    .challenge-summary {
+      background: var(--white);
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 3. 解決策 */
+    .solution-intro {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .highlight-badge {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 30px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-body {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    /* 4. プロフィール */
+    .profile {
+      background-color: var(--bg-light);
+    }
+
+    .profile-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .profile-layout {
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+    }
+
+    .profile-photo-wrapper {
+      flex-shrink: 0;
+      width: 220px;
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: block;
+      background-color: #eef2f6;
+    }
+
+    .profile-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 12px;
+    }
+
+    .profile-role {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .profile-feature {
+      margin-bottom: 20px;
+    }
+
+    .profile-feature:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-title {
+      font-weight: bold;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+    }
+
+    .feature-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding-left: 14px;
+    }
+
+    /* 5. メリット */
+    .benefit-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      background: var(--white);
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      align-items: flex-start;
+    }
+
+    .benefit-num {
+      background-color: var(--primary-light);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: bold;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .benefit-content h3 {
+      font-size: 1.15rem;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+
+    .benefit-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 6. CTAセクション */
+    .cta-section {
+      background: linear-gradient(135deg, #0b3b60 0%, #174871 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: #e2ecf5;
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* フッター */
+    footer {
+      background: #061e31;
+      color: #cbd5e1;
+      padding: 60px 0 30px;
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      max-width: 640px;
+      margin: 0 auto 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+
+    .footer-company-name {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-branch {
+      font-size: 1rem;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .footer-info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .footer-info-table th,
+    .footer-info-table td {
+      padding: 8px 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-info-table tr:last-child th,
+    .footer-info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer-info-table th {
+      width: 110px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .footer-info-table td {
+      color: #f1f5f9;
+    }
+
+    .footer-info-table a {
+      color: #60a5fa;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .footer-info-table a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-copyright {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+    }
+
+    /* レスポンシブ対応 */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 1.6rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        padding: 24px;
+      }
+
+      .profile-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .profile-photo-wrapper {
+        width: 180px;
+      }
+
+      .profile-details {
+        width: 100%;
+      }
+
+      .benefit-item {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-content {
+        padding: 20px;
+      }
+
+      .footer-info-table th,
+      .footer-info-table td {
+        display: block;
+        width: 100%;
+        padding: 4px 0;
+      }
+
+      .footer-info-table th {
+        font-size: 0.8rem;
+      }
+
+      .footer-info-table td {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="container">
+      <div class="header-logo">【会社経営者様向け】社員支援ソリューション</div>
+    </div>
+  </header>
+
+  <!-- 1. ファーストビュー -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">信頼あるファイナンシャルプランナーが提案する『新しい社員支援の解決策』</span>
+      <h1 class="hero-title">
+        社員の「将来のお金の不安」解消が、<br>
+        組織の安心と生産性を高める
+      </h1>
+      <p class="hero-subtitle">
+        会社として全従業員の問題解決に手が回らない企業様へ。<br>
+        貯蓄・資産運用・生活費の適正化——社員一人ひとりが抱える「お金のお悩み」をプロが解消し、安心して業務に専念できる環境づくりをお手伝いいたします。
+      </p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrrTeZKF9xtUZWqRHqm9dra5RU79MIjPjL7LE2Uc5EXrCvtg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-cta">アンケートに回答する</a>
+    </div>
+  </section>
+
+  <!-- 2. 導入：お悩み -->
+  <section class="challenges">
+    <div class="container">
+      <h2 class="section-title">経営者様・人事ご担当者様、このような課題を感じていませんか？</h2>
+      <p class="section-desc">企業の成長を支える社員様個人の「生活の安心」を守るための課題</p>
+
+      <div class="challenge-list">
+        <div class="challenge-item">
+          <span class="challenge-icon">✔</span>
+          <span>社員の定着や安心感を高めたいが、個人の将来不安まで会社としてフォローする手が回らない</span>
+        </div>
+        <div class="challenge-item">
+          <span class="challenge-icon">✔</span>
+          <span>物価高や将来への懸念から、社員のお金や生活に関する不安の声が増えている</span>
+        </div>
+        <div class="challenge-item">
+          <span class="challenge-icon">✔</span>
+          <span>プライベートな金銭面・生活面の悩みにどこまで介入・サポートしてよいか分からない</span>
+        </div>
+      </div>
+
+      <div class="challenge-summary">
+        経営や業務のサポートだけでなく、従業員様一人ひとりの「生活の安心」を守ることは企業成長にとっても重要です。しかし、プライベートかつ専門的な「お金の不安」に対して、企業様単独で全従業員様のお悩みを解決することは容易ではありません。
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 解決策のご提案 -->
+  <section class="solution">
+    <div class="container">
+      <h2 class="section-title">解決策のご提案</h2>
+      <p class="solution-intro">
+        会社として全従業員様の問題解決に手が回らない企業様へのお手伝い＆解決策として、<br>
+        専門のファイナンシャルプランナーによる<strong class="highlight-badge">「社員のためのマネー個別相談会（無料）」</strong>をご提案いたします。<br>
+        第三者の専門家が社員様一人ひとりに寄り添い、客観的な視点からお金の不安を整理・解消いたします。
+      </p>
+
+      <p class="section-desc">相談会で重点的にサポートする「社員様の3つの不安」</p>
+      
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">① 貯蓄への不安</div>
+          <div class="card-body">
+            「毎月いくら貯蓄すれば将来安心か」「効率的な蓄え方が分からない」といった悩みを整理し、将来に向けた適切な貯蓄計画をサポートします。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">② 資産運用への不安</div>
+          <div class="card-body">
+            NISAやiDeCoをはじめとする資産運用に関心があっても、「リスクが怖くて始められない」「自分に合う方法が分からない」という不安を解消します。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">③ 生活費が適正かなどの不安</div>
+          <div class="card-body">
+            「現在の家計のバランスや支出が適正なのか」「無駄がないか」を客観的にチェックし、無理のない生活費の適正化をサポートします。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 担当ファイナンシャルプランナーのご紹介 -->
+  <section class="profile">
+    <div class="container">
+      <h2 class="section-title">担当ファイナンシャルプランナーのご紹介</h2>
+      <p class="section-desc">お客様から厚い信頼を得ている専門家が、社員様の不安に誠実に向き合います。</p>
+
+      <div class="profile-card">
+        <div class="profile-layout">
+          <!-- プロフィール写真エリア -->
+          <div class="profile-photo-wrapper">
+            <img
+              src="https://lh3.googleusercontent.com/d/13lAIO_5ehtHmlKRdsCnG93iYImYlFFIU"
+              alt="ファイナンシャルプランナー 大槻 学"
+              class="profile-photo"
+            >
+          </div>
+
+          <!-- プロフィール詳細エリア -->
+          <div class="profile-details">
+            <div class="profile-header">
+              <span class="profile-role">ファイナンシャルプランナー</span>
+              <span class="profile-name">大槻 学（おおつき まなぶ）</span>
+            </div>
+
+            <div class="profile-feature">
+              <div class="feature-title">豊富な実績と高い信頼</div>
+              <div class="feature-desc">長年のFP・相談実績を持ち、5年連続でMDRT会員に登録されるなど、確かな実力と客観的信頼を獲得。</div>
+            </div>
+
+            <div class="profile-feature">
+              <div class="feature-title">無理な勧誘のない誠実な相談スタンス</div>
+              <div class="feature-desc">不必要な保険の売り込みや無理なセールスは一切行いません。「相談してよかった」と感じていただけるよう、メリットだけでなくデメリットも正直にお伝えし、言葉にしづらい不安を安心に変えるアプローチを大切にしています。</div>
+            </div>
+
+            <div class="profile-feature">
+              <div class="feature-title">一人ひとりに合わせたライフプラン提案</div>
+              <div class="feature-desc">単なる我慢や節約ではなく、「将来の不安をなくして今を楽しむ」ための最適な資産設計・生活設計をサポートします。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 導入による企業様のメリット -->
+  <section class="benefits">
+    <div class="container">
+      <h2 class="section-title">導入による企業様のメリット</h2>
+      <p class="section-desc">企業と社員の双方に好循環を生み出します</p>
+
+      <div class="benefit-item">
+        <div class="benefit-num">01</div>
+        <div class="benefit-content">
+          <h3>手間の負担なく社員支援を強化</h3>
+          <p>企業様側の運営負荷をかけずに、全従業員様へ向けた質の高い支援体制・福利厚生を構築できます。</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-num">02</div>
+        <div class="benefit-content">
+          <h3>社員の集中力と生産性の向上</h3>
+          <p>生活や将来への不安が軽減されることで、社員様がより前向きに安心して本業に集中できる環境が整います。</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-num">03</div>
+        <div class="benefit-content">
+          <h3>定着率向上とエンゲージメントの強化</h3>
+          <p>「社員の生活まで親身にサポートしてくれる企業」としての評価が高まり、社内エンゲージメント向上に貢献します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. アンケートのご案内 -->
+  <section class="cta-section" id="survey">
+    <div class="container">
+      <h2>貴社のニーズをお聞かせください</h2>
+      <p>
+        貴社における全従業員様への支援状況や、社員様のお金の不安解消に向けたご関心・ニーズをお伺いしております。<br>
+        下記のボタンよりアンケートにご回答いただけますと幸いです。
+      </p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrrTeZKF9xtUZWqRHqm9dra5RU79MIjPjL7LE2Uc5EXrCvtg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-cta">アンケートに回答する</a>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-company-name">R&C 株式会社</div>
+        <div class="footer-branch">名古屋中央営業所</div>
+        
+        <table class="footer-info-table">
+          <tbody>
+            <tr>
+              <th>担当</th>
+              <td>大槻 学</td>
+            </tr>
+            <tr>
+              <th>会社所在地</th>
+              <td>〒461-0011<br>愛知県名古屋市東区白壁1丁目45 白壁ビル702号室</td>
+            </tr>
+            <tr>
+              <th>連絡先</th>
+              <td><a href="tel:08042233260">080-4223-3260</a></td>
+            </tr>
+            <tr>
+              <th>mail</th>
+              <td><a href="mailto:manabu.otsuki@randcins.jp">manabu.otsuki@randcins.jp</a></td>
+            </tr>
+            <tr>
+              <th>web</th>
+              <td><a href="https://randcins.jp" target="_blank" rel="noopener noreferrer">https://randcins.jp</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-copyright">
+        <p>&copy; R&C Co., Ltd. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
